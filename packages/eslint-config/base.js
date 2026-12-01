@@ -3,7 +3,9 @@ import babelParser from "@babel/eslint-parser"
 import js from "@eslint/js"
 import eslintConfigPrettier from "eslint-config-prettier"
 import onlyWarn from "eslint-plugin-only-warn"
+import react from "eslint-plugin-react"
 import turboPlugin from "eslint-plugin-turbo"
+import tseslint from "typescript-eslint"
 
 const require = createRequire(import.meta.url)
 const files = ["**/*.{js,mjs,cjs,jsx,ts,tsx}"]
@@ -31,10 +33,26 @@ export const config = [
       },
     },
     plugins: {
+      react,
       turbo: turboPlugin,
     },
     rules: {
+      "react/jsx-uses-vars": "error",
       "turbo/no-undeclared-env-vars": "warn",
+    },
+  },
+  {
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: {
+      parser: tseslint.parser,
+    },
+    plugins: {
+      "@typescript-eslint": tseslint.plugin,
+    },
+    rules: {
+      "no-unused-vars": "off",
+      "no-undef": "off",
+      "@typescript-eslint/no-unused-vars": "error",
     },
   },
   {
