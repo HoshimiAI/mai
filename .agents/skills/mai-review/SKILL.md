@@ -17,7 +17,7 @@ Use the target diff or PR, its Plane work item when available, relevant source f
 
 1. Use a fresh review context where possible: a separate reviewer/subagent or a clean review pass without prior implementation conclusions. If unavailable, disclose that limitation.
 2. Retrieve the Plane item and acceptance criteria when access is available.
-3. Inspect the complete diff and relevant surrounding code. For an implementation pull request, verify it references the selected Plane item and targets `main`. Trace affected paths for correctness, authorization, privacy, persistence, and failure behavior.
+3. Inspect the complete diff, relevant surrounding code, and relevant approved records in `docs/architecture/`, `docs/features/`, and `docs/decisions/`. Treat proposed or unapproved designs as context, not requirements. For an implementation pull request, verify it references the selected Plane item and targets `main`. Trace affected paths for correctness, authorization, privacy, persistence, and failure behavior. Report deviations from approved decisions or conflicts between the diff and those decisions.
 4. Check tests against the behavior changed. Distinguish missing coverage from a verified defect.
 5. Report findings first, ordered by severity, with exact file and line references and a concrete failure scenario. Then list questions and residual risks.
 6. Do not convert stylistic preferences into blocking findings. Do not modify code, Plane content, or PR state.
