@@ -23,7 +23,7 @@ Require a Plane item identifier or an unambiguous item selected by the user, aut
 6. Run available relevant Bun lint, typecheck, test, and build commands. Inspect which packages each root command actually covers. Do not claim an absent check passed.
 7. Request an independent review pass in a fresh context where supported. Provide the reviewer the Plane criteria and diff, but not your expected conclusions. Address or report findings.
 8. Inspect the final diff and prepare a concise pull request that references the Plane item, targets `main`, and includes summary, verification, and limitations. Push and open the PR as part of this complete skill workflow. Move the Plane item to In Review and attach the PR and actual verification evidence.
-9. Never merge. Verify Done only after a human has merged the PR and required checks are green; then update Plane to Done if authorized by this workflow. Delete the short-lived branch only after merge and integration are verified and the workflow authorizes cleanup.
+9. Never merge. Verify Done only after a human has merged the PR and required checks are green; then update Plane to Done if authorized by this workflow. Delete the short-lived branch only after merge and integration are verified.
 
 ## Plane operations
 
