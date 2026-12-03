@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mai Review"
+  short_description: "Review a Mai change against its work item and risks."
+  default_prompt: "Use $mai-review to review this Mai change."

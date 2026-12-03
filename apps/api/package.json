@@ -1,0 +1,22 @@
+{
+  "name": "api",
+  "version": "1.0.50",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "bun run --watch src/index.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.29",
+    "@elysia/openapi": "^1.4.17",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "elysia": "latest"
+  },
+  "devDependencies": {
+    "bun-types": "latest",
+    "drizzle-kit": "^1.0.0-rc.6"
+  },
+  "module": "src/index.js"
+}
