@@ -15,11 +15,11 @@ Use the user's problem or goal, relevant product constraints, and any named Plan
 
 ## Workflow
 
-1. Read the relevant repository source and instructions when code behavior informs the proposal.
+1. Read the relevant repository source and instructions when code behavior informs the proposal. Check `docs/architecture/`, `docs/features/`, and `docs/decisions/` for relevant approved designs; distinguish them from proposed or stale material.
 2. Search Plane for a duplicate or related item before proposing a new one.
-3. Clarify the user outcome, boundaries, acceptance criteria, dependencies, privacy impact, and verification approach.
+3. Clarify the user outcome, boundaries, acceptance criteria, dependencies, privacy impact, and verification approach. If consequential technical choices remain unresolved, recommend `mai-design` before marking the work Ready; do not require it for routine bugs, maintenance, or well-defined tasks.
 4. Split oversized work into small independently reviewable slices. Prefer a thin vertical slice over a layer-only task.
-5. Map the result to an existing Mai Plane module where appropriate.
+5. Map the result to an existing Mai Plane module where appropriate. When an approved design is relevant, cite its repository path in the item draft or authorized Plane item description and state which scope or decisions it informs.
 6. Check it against docs/engineering/definition-of-ready.md. Recommend Ready only when every required question is settled; otherwise keep it a Backlog proposal and list the gaps.
 
 ## Plane operations
@@ -32,7 +32,7 @@ Do not implement, reprioritize, assign, change state, or modify Plane without th
 
 ## Expected output
 
-Return a concise item draft or verified Plane update with title, outcome, acceptance criteria, scope boundaries, dependencies, module, verification plan, and readiness decision.
+Return a concise item draft or verified Plane update with title, outcome, acceptance criteria, scope boundaries, dependencies, module, verification plan, readiness decision, and relevant approved design references when applicable.
 
 ## Failure handling
 
