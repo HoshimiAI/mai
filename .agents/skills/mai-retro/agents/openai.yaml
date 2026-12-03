@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mai Retro"
+  short_description: "Review a Mai work period or optional cycle."
+  default_prompt: "Use $mai-retro to review a Mai work period."

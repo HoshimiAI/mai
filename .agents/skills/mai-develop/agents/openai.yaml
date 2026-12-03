@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mai Develop"
+  short_description: "Implement a ready Mai item with XP checks and evidence."
+  default_prompt: "Use $mai-develop to implement this ready Mai work item."

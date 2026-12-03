@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mai Sprint Plan"
+  short_description: "Optionally plan a Mai cycle from Plane data."
+  default_prompt: "Use $mai-sprint-plan to draft an optional Mai cycle plan."

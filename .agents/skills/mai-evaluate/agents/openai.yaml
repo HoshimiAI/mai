@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mai Evaluate"
+  short_description: "Evaluate changes with tests and agent behavior cases."
+  default_prompt: "Use $mai-evaluate to evaluate this Mai change."

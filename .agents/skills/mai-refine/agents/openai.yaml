@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mai Refine"
+  short_description: "Refine a Mai problem into a Plane-ready item."
+  default_prompt: "Use $mai-refine to refine this Mai backlog item."

@@ -7,3 +7,57 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Mai repository instructions
+
+## Product boundaries
+
+Mai is an open-source, local-first, always-on personal AI agent. Treat chat as one communication interface, not the system architecture. Agent sessions are managed automatically and are distinct from Better Auth login sessions. Keep personal data local by default. Mobile is outside the initial MVP.
+
+## Repository and technology
+
+The repository uses Bun workspaces and Turborepo; the web app uses Next.js App Router, shadcn v4 with Base UI and base-nova, Tailwind CSS v4, and Storybook. The API uses Elysia, Better Auth, Drizzle ORM, and Bun SQLite. Inspect package manifests and the relevant source before relying on these tools. Do not assume a capability exists because a dependency, schema, scaffold, or story exists.
+
+## Architecture boundaries
+
+Keep changes small and aligned with the requested behavior. Separate authentication identity and login sessions from agent runs and agent sessions. Do not make chat the owner of agent lifecycle, memory, scheduling, or persistence. Prefer existing modules and dependencies; do not introduce a new framework or broad abstraction without a concrete need and user approval. Do not describe planned or missing infrastructure as implemented.
+
+## Plane work item lifecycle
+
+Plane Cloud is the source of truth for work items and their status in workspace hoshimiai, project MAI. GitHub is the source of truth for code, pull requests, and CI. ChatGPT supports product discovery and architecture; Dots supports Kanban monitoring; Codex supports XP engineering.
+
+Use the continuous workflow Backlog → Ready → In Progress → In Review → Done. Cancelled is a separate terminal state. Cycles are optional; a Ready item can start without an active cycle, and no weekly commitment or development schedule is required. Maintain a WIP limit of one across In Progress and In Review combined: do not start a Ready item while another item is in either state. Follow the repository Definition of Ready and Definition of Done in docs/engineering. Do not create or change Plane resources unless the user requests that operation or invokes a skill whose workflow explicitly includes it. Never mark an item Done until required checks and merge are verified.
+
+## XP engineering
+
+Prefer thin, end-to-end slices with observable acceptance criteria. Write or update a deterministic test before implementation when practical; use red/green/refactor and keep the test focused on behavior. Refactor only while preserving passing behavior. Integrate frequently, inspect the diff, and report what was and was not verified. Keep nondeterministic agent behavior evaluations separate from deterministic software tests.
+
+## Frontend rules
+
+Use the existing shared shadcn/Base UI components from packages/ui where suitable. Inspect the current wrappers and stories before adding a component; this repository uses Base UI and shadcn v4, so do not assume Radix APIs. Use Tailwind CSS v4 conventions and existing tokens. Do not build mobile-specific product flows for the initial MVP.
+
+## Dependencies and lockfile
+
+Prefer dependencies already present. Do not install packages or change versions unless the user asks or the implementation requires it and the user approves. Use Bun for workspace dependency management and update bun.lock whenever dependency manifests change. Do not hand-edit the lockfile.
+
+## Git and pull requests
+
+Use `main` as the only permanent integration branch. Create each short-lived work branch from the latest `main` and associate it with one Plane work item. Use names such as `fix/mai-1-api-typecheck`, `test/mai-2-api-tests`, `feat/mai-12-agent-runtime`, `chore/mai-15-update-docs`, or `refactor/mai-20-session-service`. Every implementation pull request must reference its Plane work item and target `main`. Keep one active work item total across In Progress and In Review. Delete a short-lived branch after its pull request is merged and integration is verified.
+
+Preserve unrelated local changes. Do not commit, push, open a pull request, or merge unless the user explicitly authorizes the relevant action; a request to execute the complete mai-develop workflow authorizes its branch, commit, push, and pull-request steps. Merging always requires human approval. Never mark work Done before the required checks pass and the merge is verified.
+
+## Definition of Ready
+
+Use docs/engineering/definition-of-ready.md as the readiness gate. A work item that fails the gate stays out of Ready; report unresolved scope, acceptance, dependency, or privacy questions rather than guessing.
+
+## Definition of Done
+
+Use docs/engineering/definition-of-done.md as the completion gate. Record actual verification evidence in Plane when the user-authorized workflow includes a Plane update. A failed or unavailable check is not a pass.
+
+## Human approval boundaries
+
+Read-only inspection and local verification are allowed when relevant to the request. Ask before destructive data changes, external publication, deployment, or other consequential actions not explicitly requested. Never expose secret values. Do not run migrations against user data without explicit authorization. Never merge without human approval.
+
+## Honest verification
+
+Run the narrowest relevant checks available and report exact command outcomes. State when a check is absent, blocked by network or environment, or excluded by a root script. Do not claim runtime behavior based only on source presence, passing typechecks, or Storybook stories. The known audit gaps are backlog work; do not silently fix them as part of unrelated tasks.
