@@ -94,7 +94,7 @@ Start with a **modular monolith**. Do not split into microservices or add standa
 | Runtime | Bun |
 | Monorepo | Turborepo |
 | Frontend | Next.js |
-| UI | shadcn/ui + Tailwind CSS |
+| UI | Base UI + custom components and Tailwind CSS |
 | Backend | Elysia + Eden |
 | Database | PostgreSQL |
 | Vector search | pgvector when needed |

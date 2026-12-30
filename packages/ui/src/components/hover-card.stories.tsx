@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card.js"
-import { Button } from "@mai/ui/components/button"
+import { Button } from "@mai-agent/ui/components/button"
 import { Avatar, AvatarFallback } from "./avatar.js"
 
 const meta = {

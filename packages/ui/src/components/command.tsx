@@ -10,11 +10,11 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@mai/ui/components/dialog"
+} from "@mai-agent/ui/components/dialog"
 import {
   InputGroup,
   InputGroupAddon,
-} from "@mai/ui/components/input-group"
+} from "@mai-agent/ui/components/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
 function Command({

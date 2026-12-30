@@ -16,7 +16,7 @@ Mai is an open-source, local-first, always-on personal AI agent. Treat chat as o
 
 ## Repository and technology
 
-The repository uses Bun workspaces and Turborepo; the web app uses Next.js App Router, shadcn v4 with Base UI and base-nova, Tailwind CSS v4, and Storybook. The API uses Elysia, Better Auth, Drizzle ORM, and Bun SQLite. Inspect package manifests and the relevant source before relying on these tools. Do not assume a capability exists because a dependency, schema, scaffold, or story exists.
+The repository uses Bun workspaces and Turborepo; the web app uses Next.js App Router, Base UI, Tailwind CSS v4, and Storybook. The API uses Elysia, Better Auth, Drizzle ORM, and Bun SQLite. Inspect package manifests and the relevant source before relying on these tools. Do not assume a capability exists because a dependency, schema, scaffold, or story exists.
 
 ## Architecture boundaries
 
@@ -36,7 +36,7 @@ Prefer thin, end-to-end slices with observable acceptance criteria. Write or upd
 
 ## Frontend rules
 
-Use the existing shared shadcn/Base UI components from packages/ui where suitable. Inspect the current wrappers and stories before adding a component; this repository uses Base UI and shadcn v4, so do not assume Radix APIs. Use Tailwind CSS v4 conventions and existing tokens. Do not build mobile-specific product flows for the initial MVP.
+Use the existing shared Base UI components from packages/ui where suitable. Inspect the current wrappers and stories before adding a component; this repository uses Base UI, so do not assume Radix APIs. Use Tailwind CSS v4 conventions and existing tokens. Do not build mobile-specific product flows for the initial MVP.
 
 ## Dependencies and lockfile
 

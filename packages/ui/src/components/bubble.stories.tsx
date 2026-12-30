@@ -6,7 +6,7 @@ import {
   BubbleGroup,
   BubbleReactions,
 } from "./bubble.js"
-import { Button } from "@mai/ui/components/button"
+import { Button } from "@mai-agent/ui/components/button"
 
 const meta = {
   title: "Components/Bubble",

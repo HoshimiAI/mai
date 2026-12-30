@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { ButtonGroup } from "./button-group.js"
-import { Button } from "@mai/ui/components/button"
+import { Button } from "@mai-agent/ui/components/button"
 
 const meta = {
   title: "Components/Button group",
