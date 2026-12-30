@@ -20,6 +20,12 @@
   },
   "overrides": [
     {
+      "files": ["apps/landing/**/*.{ts,tsx}"],
+      "rules": {
+        "nextjs/no-img-element": "off"
+      }
+    },
+    {
       "files": ["**/*.{ts,tsx,mts,cts}"],
       "rules": {
         "no-unused-vars": "off",

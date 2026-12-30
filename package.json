@@ -5,6 +5,7 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
+    "dev:landing": "turbo dev --filter landing",
     "storybook": "bun --bun --filter @mai-agent/ui storybook",
     "lint": "bun --bun oxlint",
     "tokens:css": "bun --filter @mai-agent/design-tokens generate:css",
