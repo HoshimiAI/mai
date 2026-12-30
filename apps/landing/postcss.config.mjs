@@ -1,1 +1,5 @@
-export { default } from '@mai-agent/ui/postcss.config'
+export default {
+  plugins: {
+    '@tailwindcss/postcss': {},
+  },
+}
