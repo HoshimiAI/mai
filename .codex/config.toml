@@ -1,0 +1,15 @@
+[agents.mai_reviewer]
+description = "Independent read-only review of Mai implementation diffs against specifications, acceptance criteria, and verification evidence."
+config_file = "agents/mai-reviewer.toml"
+
+[agents.mai_code_quality_reviewer]
+description = "Independent read-only review of Mai code clarity, maintainability, and architecture consistency."
+config_file = "agents/mai-code-quality-reviewer.toml"
+
+[agents.mai_performance_reviewer]
+description = "Independent read-only review of Mai algorithmic, database, frontend, and resource performance."
+config_file = "agents/mai-code-performance-reviewer.toml"
+
+[agents.mai_security_reviewer]
+description = "Independent read-only review of Mai authorization, privacy, isolation, secrets, and security boundaries."
+config_file = "agents/mai-security-reviewer.toml"
