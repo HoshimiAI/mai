@@ -30,9 +30,24 @@ Plane Cloud is the source of truth for work items and their status in workspace 
 
 Use the continuous workflow Backlog → Ready → In Progress → In Review → Done. Cancelled is a separate terminal state. Cycles are optional; a Ready item can start without an active cycle, and no weekly commitment or development schedule is required. Maintain a WIP limit of one across In Progress and In Review combined: do not start a Ready item while another item is in either state. Follow the repository Definition of Ready and Definition of Done in docs/engineering. Do not create or change Plane resources unless the user requests that operation or invokes a skill whose workflow explicitly includes it. Never mark an item Done until required checks and merge are verified.
 
+## Implementation delivery loop
+
+Route natural-language feature and bug-fix requests through the `mai-delivery`
+skill at `.agents/skills/mai-delivery/SKILL.md`. It owns the SDD specification,
+Plane parent and dependency-ordered tickets, WIP = 1, TDD implementation,
+verification, independent subagent review, repair, recovery and final audit.
+Because this workflow explicitly includes Plane issue search/create/update,
+invoking it authorizes those scoped Plane work-item operations. Keep commits,
+pushes, PRs, merges, deployments and destructive/data-changing actions behind
+their existing authorization boundaries. Planning, research and explanations
+remain read-only unless the user requests changes.
+
 ## XP engineering
 
-Prefer thin, end-to-end slices with observable acceptance criteria. Write or update a deterministic test before implementation when practical; use red/green/refactor and keep the test focused on behavior. Refactor only while preserving passing behavior. Integrate frequently, inspect the diff, and report what was and was not verified. Keep nondeterministic agent behavior evaluations separate from deterministic software tests.
+Prefer thin, end-to-end slices with observable acceptance criteria. The
+`mai-delivery` skill defines the implementation and verification loop. Keep
+nondeterministic agent behavior evaluations separate from deterministic
+software tests.
 
 ## Frontend rules
 
@@ -50,11 +65,16 @@ Preserve unrelated local changes. Do not commit, push, open a pull request, or m
 
 ## Definition of Ready
 
-Use docs/engineering/definition-of-ready.md as the readiness gate. A work item that fails the gate stays out of Ready; report unresolved scope, acceptance, dependency, or privacy questions rather than guessing.
+Use docs/engineering/definition-of-ready.md as the readiness gate when the
+file is present. A work item that fails the gate stays out of Ready; report
+unresolved scope, acceptance, dependency, or privacy questions rather than
+guessing.
 
 ## Definition of Done
 
-Use docs/engineering/definition-of-done.md as the completion gate. Record actual verification evidence in Plane when the user-authorized workflow includes a Plane update. A failed or unavailable check is not a pass.
+Use docs/engineering/definition-of-done.md as the completion gate when the
+file is present. Record actual verification evidence in Plane when the
+workflow includes Plane updates. A failed or unavailable check is not a pass.
 
 ## Human approval boundaries
 
