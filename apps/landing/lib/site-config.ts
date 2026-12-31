@@ -32,5 +32,11 @@ export const siteConfig = {
   repositoryUrl: 'https://github.com/HoshimiAI/mai',
   docsUrl: 'https://github.com/HoshimiAI/mai#readme',
   directionUrl: 'https://github.com/HoshimiAI/mai/blob/main/PROJECT.md',
+  announcement: {
+    enabled: false,
+    message: 'Building an open-source, local-first personal AI agent.',
+    actionLabel: 'Explore the project',
+    href: 'https://github.com/HoshimiAI/mai',
+  },
   origin: parseSiteOrigin(process.env.SITE_URL),
 } as const

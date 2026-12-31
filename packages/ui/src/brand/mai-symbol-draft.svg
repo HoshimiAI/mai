@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">Mai symbol</title>
+  <path
+    fill="#09090b"
+    fill-rule="evenodd"
+    d="M50 26 C62 26 71 16 75.5 20.5 C80 25 74 40 74 50 C74 62 84 71 79.5 75.5 C75 80 60 74 50 74 C38 74 29 84 20.5 79.5 C16 75 26 60 26 50 C26 38 16 29 20.5 20.5 C25 16 40 26 50 26 Z M50 34 C58.84 34 66 41.16 66 50 C66 58.84 58.84 66 50 66 C41.16 66 34 58.84 34 50 C34 41.16 41.16 34 50 34 Z"
+  />
+</svg>

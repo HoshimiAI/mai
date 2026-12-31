@@ -27,7 +27,7 @@ ${colorAliases}
 ${radiusAliases}
   --spacing: ${tokens.spacing.unit}px;
   --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {

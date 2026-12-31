@@ -47,6 +47,7 @@
     "./globals.css": "./src/styles/globals.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./postcss.config": "./postcss.config.mjs",
+    "./brand/*": "./src/brand/*",
     "./lib/highlighter": "./src/lib/highlighter.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./components/*": "./src/components/*.tsx",
