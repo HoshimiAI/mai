@@ -22,7 +22,7 @@ The repository uses Bun workspaces and Turborepo; the web app uses Next.js App R
 
 Keep changes small and aligned with the requested behavior. Separate authentication identity and login sessions from agent runs and agent sessions. Do not make chat the owner of agent lifecycle, memory, scheduling, or persistence. Prefer existing modules and dependencies; do not introduce a new framework or broad abstraction without a concrete need and user approval. Do not describe planned or missing infrastructure as implemented.
 
-For consequential, unresolved system or feature architecture, use the optional `mai-design` discovery workflow before implementation. Store system architecture in `docs/architecture/`, feature designs in `docs/features/`, and architecture decision records in `docs/decisions/`. Design records must distinguish verified current implementation from proposed architecture and explicitly approved decisions. Only approved decisions constrain implementation; consult relevant records during refinement, development, and review. Reference relevant approved designs in Plane work items when refining them. Routine bugs, maintenance, and well-defined work may bypass design. Design work does not create or change Plane items.
+For consequential, unresolved system or feature architecture, resolve material product decisions through the user or existing approved design records before implementation; do not claim an unavailable discovery skill exists. Store system architecture in `docs/architecture/`, feature designs in `docs/features/`, and architecture decision records in `docs/decisions/`. Design records must distinguish verified current implementation from proposed architecture and explicitly approved decisions. Only approved decisions constrain implementation; consult relevant records during refinement, development, and review. Reference relevant approved designs in Plane work items when refining them. Routine bugs, maintenance, and well-defined work may bypass design. Design work does not create or change Plane items.
 
 ## Plane work item lifecycle
 
@@ -35,7 +35,9 @@ Use the continuous workflow Backlog → Ready → In Progress → In Review → 
 Route natural-language feature and bug-fix requests through the `mai-delivery`
 skill at `.agents/skills/mai-delivery/SKILL.md`. It owns the SDD specification,
 Plane parent and dependency-ordered tickets, WIP = 1, TDD implementation,
-verification, independent subagent review, repair, recovery and final audit.
+verification, repair, recovery and final audit. It uses
+`.agents/skills/mai-subagent-review/SKILL.md` for independent reviewer selection,
+dispatch, verdicts and re-review.
 Because this workflow explicitly includes Plane issue search/create/update,
 invoking it authorizes those scoped Plane work-item operations. Keep commits,
 pushes, PRs, merges, deployments and destructive/data-changing actions behind
@@ -61,7 +63,7 @@ Prefer dependencies already present. Do not install packages or change versions 
 
 Use `main` as the only permanent integration branch. Create each short-lived work branch from the latest `main` and associate it with one Plane work item. Use names such as `fix/mai-1-api-typecheck`, `test/mai-2-api-tests`, `feat/mai-12-agent-runtime`, `chore/mai-15-update-docs`, or `refactor/mai-20-session-service`. Every implementation pull request must reference its Plane work item and target `main`. Keep one active work item total across In Progress and In Review. Delete a short-lived branch after its pull request is merged and integration is verified.
 
-Preserve unrelated local changes. Do not commit, push, open a pull request, or merge unless the user explicitly authorizes the relevant action; a request to execute the complete mai-develop workflow authorizes its branch, scoped commit, and push, but does not authorize opening a pull request. Open a pull request only after a separate explicit user request. Merging always requires human approval. Never mark work Done before the required checks pass and the merge is verified.
+Preserve unrelated local changes. Do not commit, push, open a pull request, or merge unless the user explicitly authorizes the relevant action. Open a pull request only after a separate explicit user request. Merging always requires human approval. Never mark work Done before the required checks pass and the merge is verified.
 
 ## Definition of Ready
 
