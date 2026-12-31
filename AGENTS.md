@@ -37,12 +37,16 @@ skill at `.agents/skills/mai-delivery/SKILL.md`. It owns the SDD specification,
 Plane parent and dependency-ordered tickets, WIP = 1, TDD implementation,
 verification, repair, recovery and final audit. It uses
 `.agents/skills/mai-subagent-review/SKILL.md` for independent reviewer selection,
-dispatch, verdicts and re-review.
+dispatch, verdicts and re-review. It uses `.agents/skills/mai-git/SKILL.md` for
+ticket branch, staging, commit and push procedures, and
+`.agents/skills/mai-pr/SKILL.md` for PR reuse/creation and GitHub review lifecycle.
 Because this workflow explicitly includes Plane issue search/create/update,
 invoking it authorizes those scoped Plane work-item operations. Keep commits,
 pushes, PRs, merges, deployments and destructive/data-changing actions behind
-their existing authorization boundaries. Planning, research and explanations
-remain read-only unless the user requests changes.
+their existing authorization boundaries: a commit, push, or PR creation needs
+explicit authorization for that action; merge always needs human approval.
+Planning, research and explanations remain read-only unless the user requests
+changes.
 
 ## XP engineering
 
