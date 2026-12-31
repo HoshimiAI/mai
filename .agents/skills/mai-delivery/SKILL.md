@@ -40,11 +40,13 @@ If a required Plane operation fails, inspect the response and current item state
 For the selected ticket:
 
 1. Read its specification, acceptance criteria, dependencies, and current implementation.
-2. Map each criterion to a deterministic behavioral test. Add or update the test first when practical and run it to confirm it fails for the intended reason.
-3. For unsuitable unit-test-first work, use an appropriate integration, browser, behavioral, or manual verification plan and state why.
-4. Implement the smallest change that satisfies the criteria. Do not weaken tests, suppress errors, or redefine acceptance to get a pass.
-5. Run the focused test, refactor only while behavior remains passing, then run relevant package and repository checks discovered from manifests/configuration. Report exact commands and outcomes. Keep stochastic agent evaluations separate from deterministic tests.
-6. Inspect the complete diff for scope, compatibility, privacy, security, error handling, and accidental changes. Follow project-specific database and migration safety rules.
+2. Follow `.agents/skills/mai-git/SKILL.md` to inspect Git state and resume or prepare the associated ticket branch safely before implementation. Do not overwrite, stash, or mix user changes.
+3. Map each criterion to a deterministic behavioral test. Add or update the test first when practical and run it to confirm it fails for the intended reason.
+4. For unsuitable unit-test-first work, use an appropriate integration, browser, behavioral, or manual verification plan and state why.
+5. Implement the smallest change that satisfies the criteria. Do not weaken tests, suppress errors, or redefine acceptance to get a pass.
+6. Run the focused test, refactor only while behavior remains passing, then run relevant package and repository checks discovered from manifests/configuration. Report exact commands and outcomes. Keep stochastic agent evaluations separate from deterministic tests.
+7. Inspect the complete diff for scope, compatibility, privacy, security, error handling, and accidental changes. Follow project-specific database and migration safety rules.
+8. Use `.agents/skills/mai-git/SKILL.md` to stage only the scoped paths. Commit and push only after local checks and independent review pass and the user explicitly authorizes each operation.
 
 Follow the repository's Git instructions for work branches and integration. Preserve unrelated changes. Do not commit, push, open a PR, merge, deploy, or run destructive/data-changing operations unless authorized. Human approval is required to merge. Do not mark a ticket Done before its required checks and merge are verified.
 
@@ -52,7 +54,27 @@ Follow the repository's Git instructions for work branches and integration. Pres
 
 After implementation and relevant verification, move the ticket from `In Progress` to `In Review` and follow `.agents/skills/mai-subagent-review/SKILL.md` for reviewer selection, dispatch, scoped verdicts, and re-review. Every required reviewer must approve before the ticket can pass its review gate. If a role is unavailable/unrecognized, lacks a read-only sandbox declaration, or Codex reports that its read-only sandbox is not enforced, the gate stays incomplete. Record any runtime enforcement verification gap. Do not simulate an independent review or approve the implementation yourself.
 
-## 5. Repair and track issues
+## 5. Git and pull request lifecycle
+
+After local verification and the required independent subagent review pass, use
+`.agents/skills/mai-git/SKILL.md` for any authorized ticket-branch commit or
+push. Use `.agents/skills/mai-pr/SKILL.md` to find and reuse an existing PR,
+create one only after separate explicit authorization, and handle GitHub Codex
+review as a distinct gate. Record the PR URL and actual check/review evidence
+in Plane when available. A review request is not a review result; review
+approval must correspond to the current PR head SHA. GitHub or Plane outage,
+missing review integration, and missing checks never count as passes.
+
+Keep WIP = 1 across implementation, local testing, independent review, PR
+review, repair, and re-review. Do not start another feature ticket while the
+active ticket has any unresolved blocking finding or required gate. A repaired
+commit requires affected local verification, fresh local subagent review, and
+fresh GitHub review for the new head SHA. Mark a PR ready for human merge only
+after all applicable gates pass and only when authorized. Never merge
+automatically. Keep the Plane ticket `In Review` until merge and integration
+are verified; never describe unmerged work as merged or mark it `Done`.
+
+## 6. Repair and track issues
 
 For a failure, reproduce it and identify the root cause. Routine syntax errors and expected red tests stay in the current ticket. For significant runtime errors, regressions, missing behavior, or actionable findings that deserve separate tracking, search Plane first, then create/update a bug or gap ticket and relate it to the parent/current ticket. Add a regression test when applicable.
 
@@ -60,13 +82,12 @@ On `REQUEST_CHANGES`, resolve every blocking finding, rerun affected checks, and
 
 Only mark an implementation ticket Done when its acceptance criteria pass, applicable tests/typecheck/lint/build/integration checks pass, independent review passes, blocking findings are resolved, relevant performance claims have evidence, and verification is recorded in Plane. A failed or unavailable check is not a pass. Apply the repository Definition of Done where present. A ticket still requiring merge remains In Review until merge and integration are verified.
 
-## 6. Final specification audit
+## 7. Final specification audit
 
 After implementation tickets are complete and no child is active, transition the parent from `Ready` to `In Progress`. Reread the original request and current Plane specification. Verify every requirement against actual code and evidence, inspect integration between tickets, run appropriate repository-wide checks, and record the audit evidence in Plane. When the audit is ready, transition the parent from `In Progress` to `In Review` and follow `.agents/skills/mai-subagent-review/SKILL.md` for reviewer selection and the final independent review of the complete feature. The final reviewer set uses the same verdict gate and must inspect the whole feature diff and evidence.
 
 If the final reviewer returns `APPROVE`, close the parent only after every requirement and final gate passes, all required merges and integration are verified, and the final verification/review summary is stored in Plane. If the final reviewer returns `REQUEST_CHANGES`, keep the parent as the sole WIP item and classify each finding. For a required implementation gap, search Plane for a matching issue, create/update a dependency-ordered child in `Ready`, return the parent to `Ready` to release WIP, and run that child through the full implementation/review loop. After all gap children are Done and no child is active, return the parent to `In Progress`, repeat the complete specification audit, then move to `In Review` for a fresh final review. For an audit-evidence or parent-description correction that needs no child, return the parent to `In Progress`, correct/rerun the relevant evidence, record it in Plane, then move it to `In Review` for fresh independent review. Never carry an earlier approval across a correction. If no actionable tickets remain but a check or review gate is unavailable, keep the parent out of `Done` and record the blocker and next action.
 
-## 7. Finish and report
+## 8. Finish and report
 
 Report the original goal, delivered requirements, issue identifiers and final states, changed files, exact checks and results, independent review outcome, blockers/limitations, and any unverified criteria. Keep the user-facing summary concise and honest. Never claim runtime behavior from source presence, typechecks, or stories alone.
-
