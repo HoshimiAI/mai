@@ -1,4 +1,4 @@
 {
-  "extends": "@mai/typescript-config/base.json"
+  "extends": "@mai-agent/typescript-config/base.json"
 }
 

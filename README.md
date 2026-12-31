@@ -10,8 +10,9 @@ This repository is an early foundation, not a complete always-on assistant. It c
 | --- | --- |
 | `apps/web` | Next.js App Router web application |
 | `apps/api` | Elysia API, Better Auth, and SQLite persistence |
-| `packages/ui` | Shared Base UI and shadcn components, styles, and stories |
-| `packages/eslint-config` | Shared ESLint configuration |
+| `packages/ui` | Shared Base UI primitives, custom components, styles, and stories |
+| `packages/design-tokens` | Platform-neutral design tokens with a generated CSS adapter for web |
+| `.oxlintrc.json` | Shared Oxlint configuration |
 | `packages/typescript-config` | Shared TypeScript configuration |
 | `docs/engineering` | Workflow and readiness/completion criteria |
 | `PROJECT.md` | Product direction and roadmap hypotheses |

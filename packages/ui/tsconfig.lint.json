@@ -1,5 +1,5 @@
 {
-  "extends": "@mai/typescript-config/react-library.json",
+  "extends": "@mai-agent/typescript-config/react-library.json",
   "compilerOptions": {
     "outDir": "dist"
   },

@@ -1,0 +1,12 @@
+{
+  "name": "@mai-agent/design-tokens",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate:css": "bun scripts/generate-css.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

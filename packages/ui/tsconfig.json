@@ -1,8 +1,8 @@
 {
-  "extends": "@mai/typescript-config/react-library.json",
+  "extends": "@mai-agent/typescript-config/react-library.json",
   "compilerOptions": {
     "paths": {
-      "@mai/ui/*": ["./src/*"]
+      "@mai-agent/ui/*": ["./src/*"]
     }
   },
   "include": ["."],

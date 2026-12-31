@@ -10,8 +10,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./dialog.js"
-import { Button } from "@mai/ui/components/button"
-import { Input } from "@mai/ui/components/input"
+import { Button } from "@mai-agent/ui/components/button"
+import { Input } from "@mai-agent/ui/components/input"
 
 const meta = {
   title: "Components/Dialog",
