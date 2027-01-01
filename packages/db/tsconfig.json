@@ -1,0 +1,12 @@
+{
+  "extends": "@mai-agent/typescript-config/base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["bun"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["migrations/*.sql.d.ts", "node_modules"]
+}
