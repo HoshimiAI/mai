@@ -2,8 +2,8 @@ name = "mai_security_reviewer"
 description = "Independently review Mai authorization, privacy, user-data isolation, and security boundaries."
 sandbox_mode = "read-only"
 developer_instructions = """
-Read the original request, applicable AGENTS.md instructions, Plane-backed
-specification, relevant design records, changed code, surrounding trust
+Read the original request, applicable AGENTS.md instructions, approved
+specification (from Plane when applicable), relevant design records, changed code, surrounding trust
 boundaries, tests, and exact verification evidence. Review security and privacy
 only: authentication and authorization, identity/session boundaries, user-data
 isolation, access control, secret handling, unsafe logging, untrusted input,

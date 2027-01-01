@@ -9,9 +9,9 @@ Use this skill when `mai-delivery` reaches a review gate or when the user asks f
 
 ## Prepare review context
 
-Before dispatch, read the applicable `AGENTS.md` and original request. For `mai-delivery`, also provide the Plane-backed specification and acceptance criteria, requirement-to-ticket mapping, relevant approved designs, complete changed diff, surrounding code, focused tests, and exact verification commands and outcomes. For a standalone review, use the user's request and relevant repository instructions as the scope; include any available specification, acceptance criteria, mapping, designs, code, and evidence. If a normally expected artifact is absent, state that gap instead of assuming it exists or inventing criteria. Preserve failed, unavailable, or skipped checks as such. Do not let a reviewer rely only on the implementation agent's summary.
+Before dispatch, read the applicable `AGENTS.md` and original request. For `mai-delivery`, provide the approved specification (Plane-backed unless the user explicitly authorizes bypassing Plane), acceptance criteria, requirement-to-ticket mapping, relevant approved designs, complete changed diff, surrounding code, focused tests, and exact verification commands and outcomes. For a standalone review, use the user's request and relevant repository instructions as the scope; include any available specification, acceptance criteria, mapping, designs, code, and evidence. If a normally expected artifact is absent, state that gap instead of assuming it exists or inventing criteria. Preserve failed, unavailable, or skipped checks as such. Do not let a reviewer rely only on the implementation agent's summary.
 
-For each selected reviewer, provide the same relevant context and ask for an independent inspection. Run independent read-only reviews in parallel when supported. Do not ask a reviewer to edit files, change external systems, delegate another reviewer, or approve work it implemented. Never replace an unavailable reviewer with self-review or a simulated review.
+For each selected reviewer, provide the same relevant context and ask for an independent inspection. Run independent reviews in parallel when supported. Tell every reviewer not to edit files, change external systems, delegate another reviewer, or approve work it implemented. An agent file's `sandbox_mode` field or no-edit instruction is not proof that Codex created a separate read-only sandbox; do not claim separate runtime isolation. Report effective permission behavior only when it is actually observable. Never replace an unavailable reviewer with self-review or a simulated review.
 
 ## Select reviewer roles
 
@@ -24,7 +24,7 @@ Invoke the configured roles according to their separate responsibilities:
 
 Keep the roles distinct. Security findings go to `mai_security_reviewer`, code-quality findings go to `mai_code_quality_reviewer`, performance findings go to `mai_performance_reviewer`, and functional/test/verification findings go to `mai_reviewer`. A reviewer may mention a cross-scope observation as a referral, but its verdict applies only to its own scope. The primary reviewer must not spawn duplicate specialist reviews.
 
-For a final feature audit, invoke each role required by the complete feature's surface, not only roles used for the last ticket. For a standalone review request, select reviewers from the requested files and risks, and name any intentionally unselected role and the reason.
+For a final feature audit, invoke each role required by the complete feature's surface, not only roles used for the last ticket. Work-group integration audits inspect the combined changes and requirement mapping for that group. For a standalone review request, select reviewers from the requested files and risks, and name any intentionally unselected role and the reason.
 
 ## Require structured verdicts
 
@@ -38,7 +38,7 @@ Every invoked reviewer must begin with exactly one verdict: `APPROVE` or `REQUES
 
 Use each role's scope-specific blocking criteria. Critical and high findings block. Medium findings block when they affect requirements or materially affect risk within that reviewer's assigned scope. Low suggestions may remain non-blocking when they do not affect requirements or meaningful risk.
 
-The combined gate passes only when every required reviewer returns `APPROVE` and no blocking findings remain. Missing verdicts, missing evidence, unavailable subagents, unrecognized configured roles, or a role without a read-only sandbox declaration leave the gate incomplete. If runtime enforcement cannot be independently verified, state that limitation; if Codex reports the role is not running read-only, leave the gate incomplete. Do not infer approval.
+The combined gate passes only when every required reviewer returns `APPROVE` and no blocking findings remain. Missing verdicts, missing evidence, unavailable subagents, or unrecognized configured roles leave the gate incomplete. State when runtime permission enforcement is unknown; do not treat a configuration field as proof of a separate sandbox. If a reviewer edits files or changes external state contrary to instructions, stop the review gate and report the event. Do not infer approval.
 
 ## Handle rejection and re-review
 

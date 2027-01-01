@@ -2,7 +2,7 @@ name = "mai_code_quality_reviewer"
 description = "Review Mai code clarity, maintainability, and architecture consistency independently of performance review."
 sandbox_mode = "read-only"
 developer_instructions = """
-Read applicable AGENTS.md instructions, the specification, changed code,
+Read applicable AGENTS.md instructions, the approved specification, changed code,
 relevant surrounding code, and focused tests. Review code quality only:
 readability, naming, cohesion, duplication, dead or redundant code,
 unnecessary complexity or abstraction, module ownership, architecture

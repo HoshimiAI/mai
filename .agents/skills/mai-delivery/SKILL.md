@@ -1,93 +1,122 @@
 ---
 name: mai-delivery
-description: Deliver Mai feature and bug requests autonomously with a Plane-backed specification, dependency-ordered work, TDD, verification, independent review, repair, and final audit.
+description: Deliver an approved Mai plan autonomously through hierarchical Plane leaves, TDD, independent review, repair, authorized Git and PR gates, recovery, and final audit.
 ---
 
 # Mai delivery workflow
 
-Use this workflow for natural-language feature and bug-fix requests that change Mai behavior or code. It is the repository's execution workflow; it is not a promise that every check, external service, or runtime environment is available. Planning-only, research, and explanation requests remain read-only unless the user asks for implementation.
+Use this workflow when the user explicitly asks to implement an approved scope. For discussion, design, or planning without an implementation request, use `mai-plan` and do not start code changes. This workflow preserves the existing SDD, TDD, independent review, Git, and PR skills. An approved delivery scope authorizes routine in-scope refinement and execution without asking the user to reapprove each leaf; it does not override commit, push, PR creation, merge, deployment, destructive-action, or material scope-change boundaries.
 
 ## 1. Resume and inspect
 
-1. Read the root and applicable nested `AGENTS.md` files, this skill, relevant approved designs/specifications, and the current Plane parent and child issues when resuming.
-2. Inspect `git status`, branch, recent relevant history, package structure, implementation, tests, and actual commands. Preserve all existing user changes. Never reset, clean, overwrite, or stash unrelated work.
-3. If Plane is unavailable, continue read-only inspection and work only on a ticket already confirmed as `In Progress` before the outage. Do not start a new ticket because global WIP cannot be checked. Do not claim an issue or update exists until a tool response confirms it. Preserve unsynchronized notes in the current session; after interruption, recover from Plane and Git evidence, identify any missing evidence, and resynchronize before advancing the ticket. If recovery cannot establish the active ticket or WIP safely, stop before changing files and report the blocker.
-4. Identify the active ticket from Plane and Git evidence. A `Done` state alone is not proof of completion; recheck acceptance evidence and applicable gates.
+1. Read root and applicable nested `AGENTS.md`, this skill, `mai-spec`, `mai-implement`, `mai-verify`, `mai-review`, `mai-git`, `mai-pr`, `mai-subagent-review`, approved designs, and the applicable Definition of Ready/Done.
+2. Inspect Git status, branch, recent relevant history, repository implementation, tests, and actual commands. Preserve unrelated changes. Do not reset, clean, overwrite, or stash them.
+3. Read the approved parent goal, relevant P-level work groups, leaves, dependencies, bugs, descriptions, state, branch/PR links, and recorded evidence from Plane. Search before creating or changing tickets; do not duplicate work.
+4. Inspect current code and evidence. A state, schema, scaffold, ticket, test name, or story alone does not establish completed behavior.
+5. Identify the active implementation leaf and its first incomplete gate. Resume it when possible; do not repeat completed gates without reason. If the approved scope, active leaf, or current state cannot be established, stop before editing and report the concrete recovery blocker.
 
-## 2. Specify and plan in Plane
+Plane is the persistent source of truth for approved specs, hierarchy, dependencies, blockers, progress, review findings, verification, and recovery. GitHub is the source of truth for PR and remote-review history. Do not write per-run JSON or Markdown reports into the repository. If Plane is unavailable, continue only work already confirmed active before the outage; do not claim state changes synced or select a new leaf.
 
-Before implementation, refine the request into a specification with:
+## 2. Validate the approved hierarchy
 
-- Goal and scope, including non-goals.
-- Functional and relevant non-functional requirements with stable IDs (`R1`, `R2`, ...).
-- Observable acceptance criteria mapped to requirement IDs.
-- Constraints, dependencies, failure cases, and a verification strategy.
+The conceptual hierarchy is:
 
-Resolve routine technical choices from the existing architecture. For consequential unresolved architecture, use the repository's design workflow if available; otherwise stop at the material decision and explain it.
+- Parent goal / Epic.
+- Work group / P-level, retaining its established project-plan meaning.
+- Independently verifiable implementation leaf.
+- Bug / repair ticket when independently trackable.
 
-Plane Cloud is the source of truth for work items. Search the Mai project for matching parent issues, implementation tickets, and bugs before creating anything. Reuse/update a matching item when appropriate; avoid duplicates. Put the specification, requirements, acceptance criteria, ticket map, dependency map, blockers, progress, review findings, and verification evidence in Plane descriptions/comments. Do not write per-run specs, progress, or reports into the repository.
+P0/P1/P2 labels in names are work-group identifiers, not Plane priority values. Keep Plane priority separate. Use Plane's native parent-child and dependency relations when supported; otherwise record exact existing identifiers in descriptions and state the integration limitation. Never invent IDs.
 
-Create or update one parent issue and split implementation into the smallest useful, dependency-ordered tickets. Make each ticket independently verifiable and map it to requirement IDs. Use native parent-child and dependency relations when the connected Plane tool supports them; otherwise put exact existing issue identifiers in the descriptions. Never invent IDs. Use existing project states and labels.
+Run `mai-spec` against the approved parent specification and all relevant groups before selecting work. Confirm every requirement maps to evidence or leaves. Each leaf must define goal, scope, requirement IDs, acceptance criteria, dependencies, and verification. Search for existing leaves and recognize completed work to avoid duplicate or unnecessary tasks.
 
-Apply the repository Definition of Ready when present. Before changing a parent or child from `Backlog` to `Ready`, verify its scope, observable acceptance criteria, dependencies, constraints/privacy needs, and verification plan. Keep unresolved items in `Backlog` and record the concrete blocker. If the Definition of Ready file is absent, use those explicit checks and say the repository document was unavailable. Move the parent to `Ready` once its specification and ticket map pass; move each child to `Ready` only after its dependencies pass and its own readiness checks pass.
+If approved requirements have no leaves, create only the missing, independently verifiable leaves within approved scope. Refine incomplete leaves when needed. Reassess dependencies and cycles. Do not silently mark work complete, alter acceptance criteria, or expand scope to make implementation easier. Ask the user before materially expanding approved scope or resolving a new material product/architecture decision.
 
-Use WIP = 1 across **all project work items** in `In Progress` and `In Review` combined, matching `AGENTS.md`. Before starting a Ready item, inspect the project for any active work item. Resume it only when it belongs to the same parent delivery workflow; never start a second ticket during review, repair, re-review, or a blocker. If another request owns WIP, leave this workflow's ticket `Ready` and wait. Keep the parent `Ready` while child tickets are active. After a child meets its implementation gates, transition it `In Progress` → `In Review` and request independent review. `APPROVE` with no unresolved blocking findings may proceed to `Done` only after required checks, merge, and integration are verified. `REQUEST_CHANGES` returns that same ticket to `In Progress`; repair it, rerun affected checks, add a regression test where applicable, then move it back to `In Review` for fresh independent review. Keep the ticket occupying WIP throughout repair and re-review. Do not select another ticket while any blocking finding or required check remains unresolved. After a ticket reaches `Done`, re-read project WIP and dependencies, then select the next dependency-ready `Ready` child. Repeat until none remain. Only then move the parent to `In Progress` for final specification audit; the parent consumes the single WIP slot during that audit. If audit finds a required gap, record or update the gap ticket, return the parent to `Ready`, then start the gap ticket only after checking WIP is clear. After gap tickets complete, repeat the full final audit.
+Apply `docs/engineering/definition-of-ready.md`. A leaf that fails readiness remains out of Ready with a concrete blocker. A leaf with any incomplete dependency is blocked and cannot start.
 
-If a required Plane operation fails, inspect the response and current item state before retrying. Continue work that is safe and independent, record the blocker in the current session, and sync when access returns. Never report a successful create/update without a successful tool result.
+## 3. Select and enforce WIP = 1
 
-## 3. Implement each ticket with TDD
+WIP counts active **implementation leaves** across the MAI project. Parent goals and P-level work groups may remain In Progress while one child leaf is active; their status does not consume another leaf slot. At most one implementation leaf may be active through implementation, testing, independent review, repair, re-review, and applicable PR review.
 
-For the selected ticket:
+Before starting a Ready leaf, inspect all active leaves project-wide. Resume the current leaf when it belongs to this delivery; otherwise do not start another. If another delivery owns the slot, leave this plan's leaves Ready and report the blocker. Do not infer that a blocker is gone from a stale local branch or old status.
 
-1. Read its specification, acceptance criteria, dependencies, and current implementation.
-2. Follow `.agents/skills/mai-git/SKILL.md` to inspect Git state and resume or prepare the associated ticket branch safely before implementation. Do not overwrite, stash, or mix user changes.
-3. Map each criterion to a deterministic behavioral test. Add or update the test first when practical and run it to confirm it fails for the intended reason.
-4. For unsuitable unit-test-first work, use an appropriate integration, browser, behavioral, or manual verification plan and state why.
-5. Implement the smallest change that satisfies the criteria. Do not weaken tests, suppress errors, or redefine acceptance to get a pass.
-6. Run the focused test, refactor only while behavior remains passing, then run relevant package and repository checks discovered from manifests/configuration. Report exact commands and outcomes. Keep stochastic agent evaluations separate from deterministic tests.
-7. Inspect the complete diff for scope, compatibility, privacy, security, error handling, and accidental changes. Follow project-specific database and migration safety rules.
-8. Use `.agents/skills/mai-git/SKILL.md` to stage only the scoped paths. Commit and push only after local checks and independent review pass and the user explicitly authorizes each operation.
+Choose the next dependency-ready leaf in approved order. Mark only that leaf In Progress. Keep it as the WIP owner until it passes all required gates and the existing completion policy allows Done. Do not start another feature leaf while blocking review findings, required checks, or applicable PR review remain unresolved. Continue automatically through dependency-ready leaves and group audits in the approved scope until the parent audit passes or a concrete blocker requires user input or unavailable external access.
 
-Follow the repository's Git instructions for work branches and integration. Preserve unrelated changes. Do not commit, push, open a PR, merge, deploy, or run destructive/data-changing operations unless authorized. Human approval is required to merge. Do not mark a ticket Done before its required checks and merge are verified.
+When a distinct repair ticket is necessary, search for an existing matching bug first, link it to the current leaf and parent/group, and record the transfer. Add a blocking dependency from the original leaf to the repair ticket so the original cannot resume early. Before starting the repair, move the original leaf out of `In Progress`/`In Review` to `Blocked` when that state exists, otherwise to `Backlog`. Then start the repair as the sole active leaf; do not run two active implementation leaves. After the repair passes verification and reaches the completion state allowed by policy, recheck WIP and dependencies, move the original leaf to `Ready`, and resume it as the sole active leaf.
 
-## 4. Mandatory independent review
+## 4. Implement and verify each leaf
 
-After implementation and relevant verification, move the ticket from `In Progress` to `In Review` and follow `.agents/skills/mai-subagent-review/SKILL.md` for reviewer selection, dispatch, scoped verdicts, and re-review. Every required reviewer must approve before the ticket can pass its review gate. If a role is unavailable/unrecognized, lacks a read-only sandbox declaration, or Codex reports that its read-only sandbox is not enforced, the gate stays incomplete. Record any runtime enforcement verification gap. Do not simulate an independent review or approve the implementation yourself.
+For the selected leaf, call `mai-implement` with its approved specification, requirement IDs, acceptance criteria, dependencies, verification plan, and relevant code. It owns one-leaf TDD changes and focused behavioral coverage. Then call `mai-verify` to discover and execute actual repository checks against the leaf criteria. Do not skip verification because the implementation agent ran a focused test.
 
-## 5. Git and pull request lifecycle
+The implementation and verification handoff must:
 
-After local verification and the required independent subagent review pass, use
-`.agents/skills/mai-git/SKILL.md` for any authorized ticket-branch commit or
-push. Use `.agents/skills/mai-pr/SKILL.md` to find and reuse an existing PR,
-create one only after separate explicit authorization, and handle GitHub Codex
-review as a distinct gate. Record the PR URL and actual check/review evidence
-in Plane when available. A review request is not a review result; review
-approval must correspond to the current PR head SHA. GitHub or Plane outage,
-missing review integration, and missing checks never count as passes.
+1. Read the full acceptance criteria, requirement mapping, dependencies, existing evidence, and relevant approved designs.
+2. Follow `.agents/skills/mai-git/SKILL.md` to safely resume or prepare the branch associated with this leaf. Do not mix leaves or user changes on a branch.
+3. Map criteria to deterministic behavioral verification, use test-first where practical, and explain alternatives where TDD is unsuitable.
+4. Implement the smallest approved change. Keep routine failures in the current leaf; do not weaken tests or rewrite criteria.
+5. Run focused and applicable package/repository checks through `mai-verify`. Report exact commands/results and keep stochastic evaluations separate from deterministic tests.
+6. Inspect the full diff for scope, compatibility, privacy, security, error handling, performance, and accidental changes. Follow migration and user-data safety requirements.
+7. Update the leaf with progress and actual evidence when Plane operations are available. Never claim an update succeeded without a successful response.
 
-Keep WIP = 1 across implementation, local testing, independent review, PR
-review, repair, and re-review. Do not start another feature ticket while the
-active ticket has any unresolved blocking finding or required gate. A repaired
-commit requires affected local verification, fresh local subagent review, and
-fresh GitHub review for the new head SHA. Mark a PR ready for human merge only
-after all applicable gates pass and only when authorized. Never merge
-automatically. Keep the Plane ticket `In Review` until merge and integration
-are verified; never describe unmerged work as merged or mark it `Done`.
+## 5. Independent review and repair
 
-## 6. Repair and track issues
+After `mai-verify` passes applicable gates, transition the leaf to In Review and invoke `mai-review`, which uses `.agents/skills/mai-subagent-review/SKILL.md` for reviewer selection and scope. The configured reviewer subagents are the review mechanism; provide the complete diff, approved spec, requirement mapping, surrounding code, tests, exact verification outcomes, and gaps. Never simulate independent review or claim a verdict without actual reviewer evidence.
 
-For a failure, reproduce it and identify the root cause. Routine syntax errors and expected red tests stay in the current ticket. For significant runtime errors, regressions, missing behavior, or actionable findings that deserve separate tracking, search Plane first, then create/update a bug or gap ticket and relate it to the parent/current ticket. Add a regression test when applicable.
+Every implementation leaf requires `mai_reviewer`, `mai_security_reviewer`, and `mai_code_quality_reviewer`. Require `mai_performance_reviewer` when runtime behavior or meaningful performance surface changes; otherwise document why it is skipped. Each required role must return APPROVE with no unresolved blocking findings. An unavailable or invalid configured reviewer leaves the gate incomplete.
 
-On `REQUEST_CHANGES`, resolve every blocking finding, rerun affected checks, and follow `.agents/skills/mai-subagent-review/SKILL.md` to request fresh independent review from each affected scope before any Done transition. Keep the ticket In Progress through repair and In Review through re-review. Record low-priority suggestions without blocking when they do not affect requirements, correctness, security, maintainability, or meaningful performance. Avoid stylistic churn. When the same failure recurs, reassess root cause and change approach. After three unsuccessful repair cycles, or sooner for missing authorization, security risk, unavailable credentials/external access, or a material user decision, use the project's `Blocked` state when it exists. If it does not, keep the active item in its current WIP state, record blocker evidence and the concrete next action in Plane, and do not start another ticket. If Plane is unavailable, don't claim a repair/review/state update synced or advance to another ticket.
+On REQUEST_CHANGES, keep the same leaf as WIP owner, transition it to In Progress, classify and record findings, use `mai-implement` to fix blocking issues and add regression coverage where applicable, use `mai-verify` to rerun affected checks, and use `mai-review` for fresh independent review from every affected scope. If a fix changes functional behavior, tests, or evidence, include `mai_reviewer`; cross-scope changes require all affected specialists. Never carry an earlier approval across a meaningful correction.
 
-Only mark an implementation ticket Done when its acceptance criteria pass, applicable tests/typecheck/lint/build/integration checks pass, independent review passes, blocking findings are resolved, relevant performance claims have evidence, and verification is recorded in Plane. A failed or unavailable check is not a pass. Apply the repository Definition of Done where present. A ticket still requiring merge remains In Review until merge and integration are verified.
+For newly discovered issues:
 
-## 7. Final specification audit
+- If inside current acceptance criteria, fix within the current leaf.
+- If independently trackable, search Plane and update/reuse or create a linked bug ticket; assess whether it must take the single WIP slot as a repair.
+- If an approved requirement lacks a leaf, add a linked leaf and reassess dependencies.
+- If work materially expands approved scope, pause that work and ask the user. Keep unrelated approved leaves moving only if WIP and dependencies permit.
 
-After implementation tickets are complete and no child is active, transition the parent from `Ready` to `In Progress`. Reread the original request and current Plane specification. Verify every requirement against actual code and evidence, inspect integration between tickets, run appropriate repository-wide checks, and record the audit evidence in Plane. When the audit is ready, transition the parent from `In Progress` to `In Review` and follow `.agents/skills/mai-subagent-review/SKILL.md` for reviewer selection and the final independent review of the complete feature. The final reviewer set uses the same verdict gate and must inspect the whole feature diff and evidence.
+After three unsuccessful repair cycles, or sooner for missing authorization, security risk, unavailable credentials/external access, or a material user decision, record a concrete blocker. Use the project's Blocked state if it exists; otherwise keep the active leaf in its current active state. Do not start another leaf while the blocker owns WIP.
 
-If the final reviewer returns `APPROVE`, close the parent only after every requirement and final gate passes, all required merges and integration are verified, and the final verification/review summary is stored in Plane. If the final reviewer returns `REQUEST_CHANGES`, keep the parent as the sole WIP item and classify each finding. For a required implementation gap, search Plane for a matching issue, create/update a dependency-ordered child in `Ready`, return the parent to `Ready` to release WIP, and run that child through the full implementation/review loop. After all gap children are Done and no child is active, return the parent to `In Progress`, repeat the complete specification audit, then move to `In Review` for a fresh final review. For an audit-evidence or parent-description correction that needs no child, return the parent to `In Progress`, correct/rerun the relevant evidence, record it in Plane, then move it to `In Review` for fresh independent review. Never carry an earlier approval across a correction. If no actionable tickets remain but a check or review gate is unavailable, keep the parent out of `Done` and record the blocker and next action.
+## 6. Git and PR lifecycle
 
-## 8. Finish and report
+Follow `.agents/skills/mai-git/SKILL.md` for branch, stage, commit, and push safeguards. Run local verification and independent review before any commit. Commit and push require explicit user authorization for each action; do not infer it from approval to implement.
 
-Report the original goal, delivered requirements, issue identifiers and final states, changed files, exact checks and results, independent review outcome, blockers/limitations, and any unverified criteria. Keep the user-facing summary concise and honest. Never claim runtime behavior from source presence, typechecks, or stories alone.
+Use `.agents/skills/mai-pr/SKILL.md` to inspect and reuse an existing PR, create one only after a separate explicit user request, and handle GitHub review as a distinct gate. Do not duplicate branches or PRs. A review request is not review evidence; approval must apply to the current PR head SHA. Resolve blocking PR findings on the active leaf, rerun affected checks, and obtain fresh local and GitHub review evidence for changed code/head as applicable.
+
+Never merge automatically; merge requires human approval. A leaf awaiting required merge and integration remains In Review, keeps the WIP slot, and cannot be marked Done. Never claim a PR, review, check, push, or merge that did not actually occur.
+
+## 7. Complete leaves, groups, and parent
+
+Mark a leaf Done only when its criteria pass, applicable checks pass, independent review passes, blocking findings are resolved, evidence is recorded, and required merge/integration is verified under the Definition of Done. A failed or unavailable check is not a pass. After completion, re-read Plane state and dependencies, confirm WIP is clear, then select the next ready leaf.
+
+When all leaves in a work group are complete, audit the group with `mai-spec` against its approved scope, requirement map, integration boundaries, dependency outcomes, and evidence. Invoke `mai-review` on the combined group changes using reviewer roles required for that surface. Record actual evidence in Plane. If a requirement is missing, create/update a linked gap leaf, return the group to an appropriate non-complete state, and run the gap leaf through the full lifecycle before repeating the group audit. Do not proceed to parent completion with a missing group requirement.
+
+When all groups are complete, run the final audit in `mai-spec` against the full approved specification and requirement map. Run appropriate integration/repository checks through `mai-verify`, inspect the complete feature diff, and invoke `mai-review` with the reviewer set required for the full feature surface. Record evidence and findings in Plane. A gap returns to a linked leaf and requires a fresh complete parent audit and review. Only close the parent after every requirement, group audit, leaf gate, final review, required merge, and integration check is verified. Never mark work Done while a required gate is unavailable.
+
+## 8. Recover interrupted delivery
+
+On resume:
+
+1. Read current Plane parent, groups, leaves, relations, state, comments/findings, and recorded verification/review/PR evidence.
+2. Inspect Git branch, HEAD, changes, and existing PR state. Preserve user changes and do not create a duplicate branch or PR.
+3. Identify the single active leaf and its first incomplete gate. Confirm dependencies and WIP before acting.
+4. Recheck whether recorded test/review evidence matches current code and PR head. Rerun stale or missing gates and obtain fresh review after changed code.
+5. Continue at the first incomplete gate. If records conflict or the active owner is unclear, stop before editing and report the precise evidence needed to recover safely.
+
+Plane is the persistent recovery record. Do not create per-run repository reports. If an external system is unavailable, state the missing capability and do not advance the ticket based on assumptions.
+
+## 9. Validate orchestration scenarios
+
+When validating this workflow, simulate transitions in memory or against mock data; do not create real Plane tickets or PRs. Check these cases and report static/simulated results separately from live runtime evidence:
+
+| Scenario                            | Expected behavior                                                                                                                                                                        |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Large P-level with no leaves        | Inspect code and existing tickets, map requirements, then propose/create only useful independent leaves within the approved scope.                                                       |
+| Partially completed leaves          | Preserve verified Done work; select the next dependency-ready incomplete leaf and do not duplicate completed responsibilities.                                                           |
+| Blocked dependency                  | Keep the dependent leaf out of active work, record the exact prerequisite, and choose another ready leaf only if the single WIP slot is clear.                                           |
+| Failed independent review           | Keep the same leaf as WIP owner, repair findings, rerun affected checks, and require fresh review from affected roles.                                                                   |
+| Newly discovered bug                | Fix within the current leaf if already accepted; otherwise search/reuse a linked bug and transfer WIP only when the repair needs separate tracking. Ask before material scope expansion. |
+| Interrupted delivery                | Recover Plane and Git/PR state, identify the active leaf and first incomplete gate, reject stale evidence, and avoid duplicate branches/PRs.                                             |
+| Completed group missing requirement | Fail the group audit, add/update the linked gap leaf, execute its full lifecycle, then repeat group and parent audits with fresh review.                                                 |
+
+## 10. Final report
+
+Summarize the approved goal, completed requirements, parent/group/leaf identifiers and actual states, changed files, exact verification commands and outcomes, independent reviewer verdicts, PR/merge evidence where applicable, blockers, and unverified criteria. Be explicit when validation was static or simulated rather than a live Plane/GitHub operation. Do not claim runtime behavior based only on source presence, typechecks, or stories.
