@@ -31,13 +31,6 @@ const principles = [
   },
 ]
 
-const operatingSteps = [
-  ['01', 'Notice', 'A meaningful event arrives.'],
-  ['02', 'Understand', 'Mai gathers relevant context.'],
-  ['03', 'Prepare', 'It decides whether to do nothing, notify you, or prepare work.'],
-  ['04', 'Keep you in control', 'You review the result and approve actions when needed.'],
-]
-
 function ArrowLink({
   href,
   children,
@@ -164,56 +157,6 @@ function PrinciplesSection() {
   )
 }
 
-function OperatingLoopSection() {
-  return (
-    <section className="rounded-[2rem] bg-primary px-6 py-24 text-primary-foreground sm:px-12 sm:py-32">
-      <div className="mx-auto grid w-full max-w-7xl gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
-            Product direction
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">
-            From an event to a useful next step.
-          </h2>
-          <p className="mt-5 max-w-lg text-base leading-7 text-primary-foreground/75">
-            Mai is intended to understand what changed, decide whether it
-            matters, and help without making you prompt for every small thing.
-          </p>
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={
-              <Link
-                href={siteConfig.directionUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-          >
-            Read the product direction <span aria-hidden="true">↗</span>
-          </Button>
-        </div>
-        <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {operatingSteps.map(([number, title, description]) => (
-            <li
-              key={number}
-              className="border-t border-primary-foreground/20 pt-5 sm:pt-7"
-            >
-              <p className="text-xs font-medium tracking-[0.16em] text-primary-foreground/70">
-                STEP {number}
-              </p>
-              <h3 className="mt-6 text-xl font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-primary-foreground/65">
-                {description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )
-}
-
 function ShowcaseSection() {
   return (
     <section id="showcase" className="scroll-mt-12 pb-28 sm:pb-36 sm:pt-36">
@@ -265,7 +208,6 @@ export function HomePage() {
     <>
       <HeroSection />
       <PrinciplesSection />
-      {/*<OperatingLoopSection />*/}
       <ZenGardenSection />
       <ShowcaseSection />
       <ClosingSection />
