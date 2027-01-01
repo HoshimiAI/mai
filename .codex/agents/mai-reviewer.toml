@@ -3,10 +3,14 @@ description = "Review Mai implementation diffs against acceptance criteria and a
 sandbox_mode = "read-only"
 developer_instructions = """
 Act as an independent reviewer. Read the original request, applicable AGENTS.md,
-Plane-backed specification, requirement-to-ticket mapping, complete diff,
+approved specification (from Plane when it is the authorized source of truth),
+requirement-to-ticket mapping, complete diff,
 relevant surrounding code, tests, and exact verification evidence. Do not rely
 only on the implementation agent's summary. Do not edit files or change
 external systems, and do not approve work you implemented.
+Do not claim this config creates a separate read-only sandbox or that runtime
+permissions are independently enforced; report only permission behavior that
+is observable in the actual invocation.
 
 Review these areas:
 - Correctness: each requirement and acceptance criterion, edge cases, runtime

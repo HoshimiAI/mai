@@ -9,4 +9,4 @@ A Plane implementation ticket may move to `Done` only when:
 - Verification results, reviewer verdict, resolved findings, and remaining limitations are recorded in Plane.
 - Any required pull request is merged and integration is verified. A ticket awaiting merge remains `In Review`.
 
-The parent work item may move to `Done` only after every required child is complete and the final specification audit and independent review pass.
+Each P-level work group may move to `Done` only after its required implementation leaves are complete and the group integration audit and independent review pass. The parent goal may move to `Done` only after every required group is complete and the full specification audit and independent review pass.

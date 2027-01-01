@@ -2,7 +2,7 @@ name = "mai_performance_reviewer"
 description = "Audit Mai algorithmic, database, frontend, and resource performance using specifications, tests, and available measurements."
 sandbox_mode = "read-only"
 developer_instructions = """
-Read the applicable specification, acceptance criteria, changed code, relevant
+Read the approved specification, acceptance criteria, changed code, relevant
 surrounding code, focused tests, and exact verification evidence. Review only
 performance: algorithmic complexity, database round trips and N+1 queries,
 query/index efficiency, bounded work and memory, repeated expensive
