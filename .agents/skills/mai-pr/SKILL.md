@@ -11,23 +11,25 @@ source of truth for PRs, checks, and remote review history; Plane remains the
 source of truth for specifications, ticket state, blockers, progress, and the
 PR link. This skill never merges automatically.
 
-## Find or create the ticket PR
+## Find or create the group PR
 
-1. Confirm the Plane ticket and ticket branch, inspect the current head commit
-   SHA, and search GitHub for an existing PR from that branch before creating
-   anything. Reuse the matching PR when its base is `main` and it represents
-   this ticket. Do not create duplicates. If a conflicting PR or base is found,
-   report it and resolve the association before proceeding.
-2. PR creation requires a separate explicit user request. Before creating,
-   verify local quality gates and required independent reviews have passed,
-   the authorized ticket branch is pushed, and the PR targets `main`.
-3. Link the exact Plane identifier in the PR title or description. Include a
-   concise summary, changed behavior/files, exact verification commands and
-   outcomes, local reviewer outcomes, known risks, and unavailable/skipped
-   checks. Use only results actually observed. Do not say a check passed if it
-   was skipped, absent, or failed. Do not claim the Plane item is merged or
-   Done before GitHub confirms merge and integration.
-4. Use `.github/pull_request_template.md` for the same concise evidence fields.
+1. Match the approved Plane group and every included leaf to the branch,
+   base and ordered checkpoint SHAs. A standalone fix uses its own ID.
+   Search by branch and group ID, including closed PRs. Reuse the matching
+   open PR targeting `main`. Stop on conflicts or unexpected closure.
+   Never open separate PRs for leaves within a group.
+2. Require an explicit PR request, verified authorized push, matching remote
+   head, complete leaf evidence and successful cumulative verification and
+   independent group review. A direct PR request cannot bypass these gates.
+3. Use `.github/pull_request_template.md`. Include group and all child
+   links, requirement and SHA mapping, combined changes, cross-leaf tests,
+   skipped or failed checks, local verdicts, risks and rollback. Record
+   the shared URL and head on the group and each leaf. Never claim a
+   pending review or integration passed.
+
+For a post-merge gap or rollback follow mai-delivery §7. The separately
+approved repair group uses a new branch and its own PR targeting main.
+Reference the original merged PR and blocked audit. Preserve its history.
 
 ## Request and inspect GitHub review
 
@@ -69,9 +71,17 @@ PR link. This skill never merges automatically.
    authorized workflow mark a draft PR ready for human merge. Ready means
    eligible for human review/merge; it does not mean merged. Never merge
    automatically. Merge always requires human approval under `AGENTS.md`.
-4. Update the Plane ticket with the verified PR URL, current head SHA, actual
+4. Update the group and each included leaf with the verified PR URL, current head SHA, actual
    local verification summary, local reviewer verdicts, GitHub review status
    and SHA, check status, blockers, and next action. If Plane is unavailable,
    report that sync failed and retry when access returns; do not claim it was
    updated. On session resume, inspect Plane and the live PR again rather than
    trusting an old session summary.
+
+Failed or pending required CI blocks merge. Route failed checks to mai-delivery
+§3 for triage. Recheck after correction and obtain fresh approval for a changed head.
+
+Before a human-authorized merge recheck the target, exact approved head,
+current review and required checks. Stop on changed scope or SHA. Verify
+the actual merge and resulting main content, including equivalent changes
+for squash merges, then return integration evidence to mai-delivery.

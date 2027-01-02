@@ -26,7 +26,7 @@ Keep an explicit working plan in the conversation and revise it after each user 
 - Dependencies and the evidence needed to establish them.
 - Existing implementation and reusable tickets, including work that should not be repeated.
 
-Do not begin code changes during planning. If the user explicitly requests implementation, hand the agreed scope to `mai-delivery`. If the user requests only a discussion or plan, remain read-only.
+Do not begin code changes during planning. Hand the saved and presented scope to `mai-delivery` only after explicit implementation approval. If the user requests only a discussion or plan, remain read-only.
 
 ## 3. Propose a hierarchical plan
 
@@ -47,7 +47,7 @@ Split work when responsibilities can be implemented and verified independently. 
 - Dependencies and their blocking direction.
 - Verification strategy with concrete commands or manual evidence.
 
-Map every requirement to one or more leaves or to evidence that it is already satisfied. Identify dependency cycles and resolve the plan before calling it ready. A dependency is ready only when its prerequisite is verified complete; do not start blocked leaves.
+Map every requirement to one or more leaves or to evidence that it is already satisfied. Identify dependency cycles and resolve the plan before calling it ready. Apply the Definition of Ready dependency gates. Never start blocked leaves.
 
 ## 4. Save approved planning state
 
@@ -56,3 +56,19 @@ Planning and refinement stay in conversation until the user authorizes saving or
 Before saving, search again for matching items, reuse or update existing items where appropriate, and preserve completed implementation. Store the agreed specification, stable requirements, acceptance criteria, hierarchy, requirement-to-leaf map, dependencies, blockers, and verification strategy in Plane. Create or update the parent/work groups/leaves only within the agreed scope. Use the project's existing states and labels, and apply `docs/engineering/definition-of-ready.md` by hierarchy role: parent/group readiness approves the mapped plan; leaf readiness requires independent implementability and satisfied prerequisites.
 
 Planning is complete only when scope, non-goals, decisions, dependencies, leaf criteria, and verification are clear. Unresolved material decisions or blocked dependencies stay explicit; do not mark affected work Ready. Return the Plane identifiers and any remaining blockers to the user.
+
+## Present the group before implementation
+
+Group by one reviewable outcome. Record the owner, included IDs, exclusions,
+internal order, external prerequisites, evidence map, combined checks and
+rollback in Plane within the approved planning scope. Use mai-spec to detect
+cycles even after collapsing leaves into groups. Split or reorder only with
+approval. Keep unrelated maintenance separate, even if it blocks publication.
+A standalone fix uses its own ticket as both group and leaf.
+
+Show the saved IDs, scope, blockers, proposed branch and one PR targeting
+main. Ask for explicit implementation permission for that plan. A request
+to continue planning, a Ready state or permission to save tickets cannot
+authorize implementation. Re-present changed membership before adding work.
+Handle review requests, commits, pushes, PR creation and merge at their
+own authorization boundaries.

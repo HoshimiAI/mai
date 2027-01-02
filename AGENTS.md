@@ -28,13 +28,22 @@ For consequential, unresolved system or feature architecture, resolve material p
 
 Plane Cloud is the source of truth for work items and their status in workspace hoshimiai, project MAI. GitHub is the source of truth for code, pull requests, and CI. ChatGPT supports product discovery and architecture; Dots supports Kanban monitoring; Codex supports XP engineering.
 
-Use the continuous workflow Backlog → Ready → In Progress → In Review → Done. Cancelled is a separate terminal state. Cycles are optional. Maintain WIP = 1 across active implementation leaf tickets: parent goals and P-level work groups may remain In Progress while their one leaf is active. A leaf keeps its slot through testing, independent review, repair, re-review, and applicable PR review. Follow the repository Definition of Ready and Definition of Done. Do not create or change Plane resources unless the user requests it or invokes a skill whose workflow explicitly includes it. Never mark an item Done until required checks and merge are verified.
+Use Backlog → Ready → In Progress → In Review → Done. Cancelled remains
+terminal. Cycles are optional. Keep at most one implementation, repair or
+local leaf review active across MAI. Parents and groups do not count.
+In Review counts unless the leaf has a verified `Awaiting group merge`
+checkpoint under mai-delivery §3. Never mark a waiting leaf Done.
+Follow the Definition of Ready and Definition of Done. Create or change Plane
+items only within user-authorized scope or an explicitly invoked workflow
+that permits it. Never change Plane configuration as part of delivery.
 
 ## Implementation delivery loop
 
 Route natural-language discussion and design requests through `mai-plan` at
 `.agents/skills/mai-plan/SKILL.md`; stay in planning mode unless implementation
-is explicitly requested. Route approved implementation requests through
+is explicitly requested. Save the scoped plan in Plane when authorized,
+present its exact group membership, dependencies and checks, then obtain
+explicit implementation approval. Route approved implementation requests through
 `mai-delivery` at `.agents/skills/mai-delivery/SKILL.md`. It owns the SDD
 specification, hierarchical Plane work, WIP = 1 leaf orchestration, and final
 audit. It coordinates `mai-spec`, `mai-implement`, `mai-verify`, `mai-review`,
@@ -68,7 +77,12 @@ Prefer dependencies already present. Do not install packages or change versions 
 
 ## Git and pull requests
 
-Use `main` as the only permanent integration branch. Create each short-lived work branch from the latest `main` and associate it with one implementation leaf. Every implementation pull request must reference its Plane work item and target `main`. Keep one active implementation leaf total across In Progress and In Review. Delete a short-lived branch after its pull request is merged and integration is verified.
+Keep `main` as the sole permanent integration branch. Use one short-lived
+branch from latest main and one PR targeting main for each approved coherent
+work group. Reference the group and every leaf. An independent maintenance
+ticket can form its own single-leaf group. Keep each change attributable to
+one leaf. Delete the group branch only after verified integration and only
+when safe and authorized.
 
 Preserve unrelated local changes. Do not commit, push, open a pull request, or merge unless the user explicitly authorizes the relevant action. Open a pull request only after a separate explicit user request. Merging always requires human approval. Never mark work Done before the required checks pass and the merge is verified.
 

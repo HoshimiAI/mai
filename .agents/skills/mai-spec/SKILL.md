@@ -22,6 +22,19 @@ Resolve routine engineering choices from current architecture. Route unresolved 
 
 Keep per-run specifications, mappings, findings, and audit evidence in Plane, not new repository Markdown/JSON reports. Save/update Plane only when authorized by the planning/delivery workflow. Include the approved design references when they materially constrain work.
 
-At a final audit, reread the original request and approved specification, enumerate every stable requirement, verify its implementation and evidence, inspect the requirement-to-group/leaf map, and identify gaps. A missing requirement must produce a linked gap leaf (after searching for duplicates) or an explicit blocker; never change the specification to hide a gap. Meaningful acceptance changes require user approval and fresh affected reviews.
+At a final audit, reread the original request and approved specification, enumerate every stable requirement, verify its implementation and evidence, inspect the requirement-to-group/leaf map, and identify gaps. Route post-merge gaps through mai-delivery §7. A missing requirement must produce a linked gap leaf (after searching for duplicates) or an explicit blocker; never change the specification to hide a gap. Meaningful acceptance changes require user approval and fresh affected reviews.
 
 Return the requirement IDs, criteria, mappings, gaps, and decision points to the calling skill. Do not mark a ticket complete or claim a check passed; `mai-delivery` owns lifecycle and `mai-verify` owns execution evidence.
+
+## Trace one group
+
+Record the owner, outcome and exclusions. Map each requirement to its
+leaf, observable checks, prerequisite IDs and cumulative integration test.
+Check both the leaf graph and the graph of cross-group edges for cycles.
+Block ambiguous membership or ordering and return it for replanning.
+
+Before publication compare the approved list with every checkpoint and the
+entire main-to-head diff. Account for shared files, interactions, missing
+coverage and unexpected paths. Reject drift and record affected dependents.
+After merge verify equivalent integrated content and rerun relevant checks
+before final closure. Keep unrelated maintenance evidence separate.

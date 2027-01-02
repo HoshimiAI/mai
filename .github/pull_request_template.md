@@ -1,23 +1,25 @@
 ## Summary
 
-<!-- What does this PR do? -->
+<!-- One reviewable outcome, scope and exclusions. -->
 
-## Plane ticket
+## Plane group and checkpoints
 
-<!-- Link the MAI ticket. -->
+<!-- Link group and every leaf. For standalone maintenance use its ticket ID. -->
+<!-- Record main base, branch and current head. -->
 
-## Changes
+| Leaf | Requirements | Start → reviewed SHA | Changes | Checks and verdicts |
+| --- | --- | --- | --- | --- |
 
-<!-- List the user-visible or technical changes. -->
+## Combined changes and verification
 
-## Verification
-
-<!-- Record commands and outcomes that were actually observed. Mark skipped, unavailable, or failing checks accurately. -->
+<!-- Describe interactions. List actual cross-leaf and workspace commands,
+results, failures, skipped or unavailable checks and reasons. -->
 
 ## Review
 
-<!-- Record actual local reviewer verdicts and GitHub review status, including the reviewed commit SHA. -->
+<!-- Independent aggregate verdicts, reviewed revision, GitHub review and CI
+for the current head. Mark pending or absent evidence accurately. -->
 
-## Risks
+## Risks and rollback
 
-<!-- Note known risks, limitations, or None. -->
+<!-- Integration risks, safe rollback, authorization and revalidation. -->

@@ -23,3 +23,18 @@ Use from `mai-delivery` after implementation or a repair. Verify the selected le
 - On failure, return the reproduction and evidence to `mai-delivery`; routine implementation failures go to `mai-implement`. Do not silently change acceptance criteria.
 
 After a meaningful fix, rerun affected checks. `mai-delivery` decides whether full verification and fresh independent review are complete and records evidence in Plane. Do not create per-run repository reports.
+
+## Verify checkpoints and the group
+
+Record the starting SHA, reviewed paths and diff identity, commands, results
+and omissions for each leaf. Confirm that the proposed checkpoint passes
+its prerequisites and cumulative interaction tests on the group branch.
+Before a successor starts, verify its predecessor is present and repeat
+affected checks on the current cumulative tree. A failed or missing check
+blocks advancement.
+
+Before publication and again on integrated main, run the combined acceptance
+map, cross-leaf tests and applicable workspace lint, typecheck and build.
+Record the exact tree and outcomes. Distinguish cached tasks and placeholders.
+For workflow-only changes use static consistency checks and the simulated
+transitions in mai-delivery §9. Do not create live fixtures.
