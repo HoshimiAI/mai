@@ -20,19 +20,16 @@ the explicit authorization rules in `AGENTS.md`.
    changes and preserve them. Do not reset, clean, checkout over, stash, or
    overwrite changes automatically. If safe separation is unclear, stop and
    report the exact conflict.
-3. Associate one short-lived branch with one Plane ticket. Follow repository
-   prefixes and include the ticket identifier, for example
-   `feat/mai-12-agent-runtime`, `fix/mai-1-api-typecheck`, or
-   `chore/mai-11-agent-workflow`. `main` is the integration branch; never push
-   directly to it.
-4. Resume an existing ticket branch when it is already associated with this
-   ticket and its state is understood. Search for an existing local and remote
-   branch before proposing one. Do not make duplicate branches. If no ticket
-   branch exists, create the correctly prefixed branch from the latest `main`
-   when the user-authorized implementation workflow requires it. Confirm the
-   working tree is safe before switching branches. Inspect whether local `main`
-   is current, and fetch only when the operation is authorized and available.
-   Do not silently rebase or rewrite an existing branch.
+3. For each approved group use one short-lived branch from latest `main`,
+   for example `feat/mai-26-agent-context`. Standalone maintenance uses
+   its own ticket ID. Check local and remote branches and PRs first.
+   Reuse the verified group branch for successors. Confirm the base against
+   the remote and fetch only when authorized. Never push directly to main.
+4. Before edits record the group base and leaf starting SHA. Verify earlier
+   checkpoints are ancestors and the working tree is safe. Stop on unrelated
+   dirty files, ambiguous ancestry or unexpected commits. Never silently
+   rebase, reset, stash or rewrite history. A new leaf starts from the
+   verified group tip, not a separate branch.
 
 ## Stage and verify the exact change
 
@@ -55,9 +52,16 @@ the explicit authorization rules in `AGENTS.md`.
    and resulting working tree afterward. Do not amend or create a duplicate
    commit to hide an earlier attempt; inspect HEAD and the remote first.
 
+5. Compare the staged diff with the reviewed leaf changes and the resulting
+   commit tree with the approved staged tree. Verify parentage, paths and
+   clean status. Record the exact SHA in Plane per mai-delivery §3. Without
+   permission to commit, keep WIP and stop before publication. Keep changes
+   attributable to one leaf per commit.
+   Push only after the aggregate gates in mai-delivery §6 pass.
+
 ## Push and recover safely
 
-Push only the ticket branch and only after explicit authorization. Never force
+Push only the verified group branch and only after explicit authorization. Never force
 push without explicit authorization. Never push `main` directly. If a push is
 rejected, inspect remote and local history, identify whether the remote contains
 new work, and preserve both sides. Do not force-push, reset, or rewrite history
@@ -66,7 +70,7 @@ resolve conflicts without discarding either side; stop and report when intent
 or conflict resolution is ambiguous.
 
 On resume, confirm the Plane ticket, current branch, HEAD, upstream, remote
-status, working tree, and any existing PR before acting. Reuse the ticket branch
+status, working tree, and any existing PR before acting. Reuse the group branch
 and continue from its first incomplete gate. Never infer a successful push from
 a command attempt: verify the remote branch and report its actual commit SHA.
 If Git or remote access is unavailable, continue only safe local work and leave

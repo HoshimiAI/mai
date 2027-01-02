@@ -28,10 +28,23 @@ An implementation leaf may move from `Backlog` to `Ready` only when:
 
 - Its goal, scope, and non-goals are clear.
 - Observable acceptance criteria map to stable requirement IDs where applicable.
-- Dependencies are complete or represented by explicit Plane relations; a dependent leaf does not become Ready while a prerequisite remains incomplete.
+- Dependencies are complete or represented by explicit Plane relations; each prerequisite must satisfy the group delivery gates below before Ready.
 - Relevant privacy, security, compatibility, and data constraints are recorded.
 - Verification names applicable tests/checks or explains why deterministic testing is unsuitable.
 - The leaf is small enough to implement and verify independently.
 - No material product or architecture decision remains unresolved.
 
 If any condition for that hierarchy role is unmet, keep the item in `Backlog` and record the concrete blocker in Plane. Do not apply the independent-implementation criterion to aggregate parent goals or P-level groups.
+
+## Group delivery gates
+
+Record one accountable owner, outcome, approved leaf IDs, exclusions,
+requirement-to-leaf-to-test mapping, internal order, external prerequisites,
+integration checks and rollback plan. Reject cycles both between leaves and
+between groups. Present the saved plan and obtain explicit implementation
+permission before starting. A material change requires renewed approval.
+
+For the dependency criterion above, require verified integration on main
+for external work. Within the approved group only, an earlier leaf may
+satisfy a dependency through the verified checkpoint and cumulative tests
+in mai-delivery §3. Retain Plane dependency links. Recheck before activation.

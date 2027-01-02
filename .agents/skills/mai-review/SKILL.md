@@ -24,3 +24,14 @@ Critical/high findings block. Medium findings block when they affect acceptance,
 ## Return evidence
 
 Return the actual reviewer identity, verdict, findings with evidence, checks/gaps, and any skipped specialists with reasons to `mai-delivery` for Plane recording. For a group audit review the combined group diff and requirement map; for the parent audit review the full approved specification and integrated diff. Do not create a per-run report file.
+
+## Group review boundaries
+
+For each authorized local review provide the active leaf diff from its
+starting checkpoint, predecessor evidence and surrounding group changes.
+Use mai-subagent-review for role selection and independent verdicts.
+Before publication obtain a separate review of the combined main-to-head
+diff, including shared paths, cross-leaf behavior and coverage. Repeat for
+the integrated group audit. Record actual reviewer scope and revision in
+Plane. Re-review affected leaves and the aggregate after meaningful changes.
+Remote review of the current PR head is a separate gate.
